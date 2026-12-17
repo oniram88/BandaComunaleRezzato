@@ -27,6 +27,12 @@ docker compose exec app sh
 docker compose down
 ```
 
+## Stili e pagine principali
+
+La homepage e le pagine Banda, Accademia e Contatti condividono i componenti in `_sass/_site-components.scss`, caricati da `assets/custom_style/site.scss`. Gli stili specifici restano in `home.scss` e `section.scss`.
+
+Le pagine di sezione usano il layout `section`: la presentazione e i collegamenti iniziali si configurano nei campi `intro` e `sections` del front matter. Il campo `intro.details` permette di mostrare un riquadro di recapiti al posto della foto. I collegamenti alle altre pagine della sezione provengono da `_data/navigation.yml`, tramite `sidebar.nav`.
+
 ## Simulazione action GitHub in locale
 
 Flusso documentato nel repository:

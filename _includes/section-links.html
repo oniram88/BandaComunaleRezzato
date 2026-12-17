@@ -1,0 +1,9 @@
+<ul class="section-links">
+  {% for group in site.data.navigation[page.sidebar.nav] %}
+    {% for link in group.children %}
+      {% unless link.url == page.permalink %}
+        <li><a href="{{ link.url | relative_url }}">{{ link.title }} <span aria-hidden="true">&rarr;</span></a></li>
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+</ul>

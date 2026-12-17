@@ -46,7 +46,7 @@ side_contatti:
   - title: Contatti
     url: /contatti
     children:
-      - title: CDA
+      - title: Consiglio direttivo
         url: /informazioni/cda
-      - title: Link Utili
+      - title: Link utili
         url: /informazioni/link_utili

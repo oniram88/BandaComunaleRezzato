@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<main id="main" class="section-main">
+  <section class="site-hero" aria-labelledby="page-title">
+    <div class="site-hero__inner">
+      <div class="site-hero__intro">
+        <p class="site-eyebrow">{{ page.intro.eyebrow }}</p>
+        <h1 id="page-title">{{ page.intro.heading }}</h1>
+        <p>{{ page.intro.description }}</p>
+        <div class="site-hero__actions">
+          {% for action in page.intro.actions %}
+            {% assign action_url = action.url %}
+            {% assign action_initial = action_url | slice: 0 %}
+            {% unless action_initial == '#' or action_url contains 'mailto:' or action_url contains 'tel:' or action_url contains '://' %}{% assign action_url = action_url | relative_url %}{% endunless %}
+            <a class="{% if forloop.first %}site-button{% else %}site-text-link{% endif %}" href="{{ action_url }}">{{ action.label }} <span aria-hidden="true">&rarr;</span></a>
+          {% endfor %}
+        </div>
+      </div>
+      {% if page.intro.details %}
+        <aside id="recapiti" class="section-hero__details" aria-labelledby="contact-details-title">
+          <h2 id="contact-details-title" class="site-eyebrow">{{ page.intro.details_title }}</h2>
+          <dl>
+            {% for detail in page.intro.details %}
+              <div>
+                <dt>{{ detail.label }}</dt>
+                <dd><a href="{{ detail.url }}">{{ detail.value | escape | replace: '@', '@<wbr>' }}</a>{% if detail.note %}<span>{{ detail.note }}</span>{% endif %}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </aside>
+      {% elsif page.intro.image %}
+      <figure class="site-hero__photo section-hero__photo">
+        <img src="{{ page.intro.image | relative_url }}" alt="{{ page.intro.image_alt }}" width="{{ page.intro.image_width }}" height="{{ page.intro.image_height }}" fetchpriority="high">
+        <figcaption>{{ page.intro.caption }}</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+  </section>
+
+  <nav class="section-nav" aria-label="In questa pagina">
+    <div class="section-nav__inner">
+      <span class="section-nav__label">In questa pagina</span>
+      <ul>
+        {% for section in page.sections %}
+          <li><a href="#{{ section.id }}">{{ section.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+
+  {{ content }}
+</main>

@@ -8,6 +8,8 @@ a:visited { color: #28556b; }
 a:hover { color: #995038; }
 a:focus-visible, button:focus-visible { outline: 3px solid #995038; outline-offset: 4px; }
 
+@import "site-components";
+
 .masthead {
   border-bottom: 1px solid #e1ddd3;
 
