@@ -1,0 +1,50 @@
+---
+---
+
+/* Shared styling also keeps the theme's article, gallery and sidebar layouts. */
+body { color: #34434c; -webkit-font-smoothing: antialiased; }
+a { color: #28556b; }
+a:visited { color: #28556b; }
+a:hover { color: #995038; }
+a:focus-visible, button:focus-visible { outline: 3px solid #995038; outline-offset: 4px; }
+
+.masthead {
+  border-bottom: 1px solid #e1ddd3;
+
+  .masthead__inner-wrap { max-width: 1200px; padding: 16px 32px; }
+  .greedy-nav { min-height: 48px; background: transparent; }
+  .site-logo img { max-height: 44px; }
+  .site-title { color: #203b4b; font-size: 18px; font-weight: 700; }
+  .visible-links a { color: #34434c; font-size: 14px; }
+  .visible-links a::before { height: 2px; background: #995038; }
+  .hidden-links a { padding-top: 12px; padding-bottom: 12px; font-size: 15px; }
+}
+
+.page__title { color: #203b4b; font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.025em; }
+.sidebar .nav__sub-title { color: #203b4b; }
+.sidebar .nav__list .active { background: #203b4b; }
+
+.page__footer {
+  margin-top: 56px;
+  border-top: 1px solid #e1ddd3;
+  background: #f0eee7;
+  color: #59646a;
+
+  footer { max-width: 1200px; padding: 28px 32px; margin-top: 0; }
+  .page__footer-follow { font-size: 12px; }
+  .page__footer-copyright { font-size: 11px; line-height: 1.8; }
+}
+
+@media (max-width: 900px) {
+  .masthead .masthead__inner-wrap { padding-right: 24px; padding-left: 24px; }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    .masthead__inner-wrap { padding: 12px 20px; }
+    .site-title { max-width: 190px; font-size: 15px; white-space: normal; line-height: 1.3; }
+    .site-logo { margin-right: 10px; }
+    .site-logo img { max-height: 38px; }
+  }
+  .page__footer footer { padding-right: 20px; padding-left: 20px; }
+}

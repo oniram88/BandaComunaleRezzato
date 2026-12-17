@@ -1,24 +1,121 @@
 ---
-layout: home
+layout: homepage
+description: "Concerti, corsi di musica e vita dell'associazione: scopri la Banda Comunale di Rezzato e la sua Accademia musicale."
 header:
   image: /assets/images/header_default.jpg
 ---
-<link rel="stylesheet" href="{{ '/assets/custom_style/home.css' | relative_url }}" />
+{% assign months = 'gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre' | split: ',' %}
+{% assign first_page = true %}
+{% if paginator and paginator.page != 1 %}
+  {% assign first_page = false %}
+{% endif %}
 
-
-{% for tag in site.tags %}
-  {% if tag[0] == "primo_piano" %}
-<!--  Aggiungi il tag  `tag: primo_piano` nel post che vuoi posizionare in prima pagina -->
-    {% for post in tag[1] %}
-    
-    <div class="in_primo_piano">
-      <h1><a  href="{{ post.url }}">{{post.title}}</a></h1>
-    
-      {{post.content}}
-    
+{% if first_page %}
+<section class="home-hero" aria-labelledby="page-title">
+  <div class="home-hero__inner">
+    <div class="home-hero__intro">
+      <p class="home-eyebrow">A Rezzato, dal 1984</p>
+      <h1 id="page-title">La musica ci<br>mette insieme.</h1>
+      <p>La passione di suonare, il piacere di ascoltare.<br>Una banda, un’accademia, una comunità.</p>
+      <div class="home-hero__actions">
+        <a class="home-button" href="{{ '/labanda' | relative_url }}">Scopri la Banda <span aria-hidden="true">&rarr;</span></a>
+        <a class="home-text-link" href="{{ '/accademia-musicale' | relative_url }}">L’Accademia musicale <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
-    
-    {% endfor %}
+    <figure class="home-hero__photo">
+      <img src="{{ page.header.image | relative_url }}" alt="La Banda in concerto all’aperto a Rezzato, davanti al suo pubblico" width="960" height="327" fetchpriority="high">
+      <figcaption>La nostra musica, il nostro paese.</figcaption>
+    </figure>
+  </div>
+</section>
 
-  {% endif %}
-{% endfor %}
+{% assign featured_posts = site.tags.primo_piano %}
+{% if featured_posts.size > 0 %}
+<section class="home-section home-featured" aria-labelledby="featured-title">
+  <div class="home-section__heading">
+    <div>
+      <p class="home-eyebrow">Da vivere insieme</p>
+      <h2 id="featured-title">In primo piano</h2>
+    </div>
+    <a class="home-text-link" href="{{ '/banda/concerti' | relative_url }}">Tutti i concerti <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <!-- Aggiungi `tag: primo_piano` al post da mettere in evidenza. -->
+  {% for post in featured_posts %}
+    {% assign month_index = post.date | date: '%m' | minus: 1 %}
+    <article class="home-feature" aria-labelledby="feature-{{ forloop.index }}">
+      <div class="home-feature__body">
+        <p class="home-feature__date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d' }} {{ months[month_index] }} {{ post.date | date: '%Y' }}</time></p>
+        <h3 id="feature-{{ forloop.index }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        {{ post.content }}
+        <p class="home-feature__more"><a class="home-text-link" href="{{ post.url | relative_url }}">Vai all’articolo <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="home-section home-discover" aria-labelledby="discover-title">
+  <div class="home-section__heading">
+    <div>
+      <p class="home-eyebrow">La musica è di tutti</p>
+      <h2 id="discover-title">Trova il tuo posto.</h2>
+    </div>
+  </div>
+  <div class="home-discover__grid">
+    <article class="home-discover__item">
+      <span class="home-discover__number" aria-hidden="true">01 /</span>
+      <div>
+        <h3>La Banda</h3>
+        <p>Fiati, percussioni e una passione condivisa. Scopri i musicisti, la nostra storia e i concerti che ci accompagnano.</p>
+        <a class="home-text-link" href="{{ '/labanda' | relative_url }}">Conosci la Banda <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+    <article class="home-discover__item">
+      <span class="home-discover__number" aria-hidden="true">02 /</span>
+      <div>
+        <h3>L’Accademia musicale</h3>
+        <p>Il primo incontro con uno strumento, le lezioni, la musica d’insieme. Un percorso per crescere suonando.</p>
+        <a class="home-text-link" href="{{ '/accademia-musicale' | relative_url }}">Scopri i corsi <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}
+
+<section class="home-section home-news" aria-labelledby="news-title">
+  <div class="home-section__heading">
+    <div>
+      <p class="home-eyebrow">Vita dell’associazione</p>
+      {% if first_page %}
+        <h2 id="news-title">Notizie e appuntamenti</h2>
+      {% else %}
+        <h1 id="news-title">Notizie e appuntamenti <span class="home-news__page">/ {{ paginator.page }}</span></h1>
+      {% endif %}
+    </div>
+    {% unless first_page %}<a class="home-text-link" href="{{ '/' | relative_url }}">Torna alla home <span aria-hidden="true">&rarr;</span></a>{% endunless %}
+  </div>
+  {% assign recent_posts = paginator.posts | default: site.posts %}
+  {% assign news_heading_level = 3 %}
+  {% unless first_page %}{% assign news_heading_level = 2 %}{% endunless %}
+  <div class="home-news__grid">
+    {% for post in recent_posts %}
+      {% assign month_index = post.date | date: '%m' | minus: 1 %}
+      <article class="home-news__item">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d' }} {{ months[month_index] }} {{ post.date | date: '%Y' }}</time>
+        <h{{ news_heading_level }}><a href="{{ post.url | relative_url }}">{{ post.title }} <span aria-hidden="true">&rarr;</span></a></h{{ news_heading_level }}>
+      </article>
+    {% endfor %}
+  </div>
+  {% include paginator.html %}
+</section>
+
+{% if first_page %}
+<section class="home-contact" aria-labelledby="contact-title">
+  <div>
+    <p class="home-eyebrow">Restiamo in contatto</p>
+    <h2 id="contact-title">Ci vediamo alla prossima nota.</h2>
+    <p>Per i corsi, i concerti o anche solo per conoscerci.</p>
+  </div>
+  <a class="home-button home-button--light" href="{{ '/contatti' | relative_url }}">Contattaci <span aria-hidden="true">&rarr;</span></a>
+</section>
+{% endif %}
