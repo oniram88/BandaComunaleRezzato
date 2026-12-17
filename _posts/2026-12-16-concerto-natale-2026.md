@@ -2,6 +2,7 @@
 date: 2026-12-16
 title: Concerto di Natale 2026
 author: Bonetti Marino
+tag: primo_piano
 ---
 
 Sabato **26 dicembre 2026** vi aspettiamo al **Cinema Teatro CTM di Rezzato** per il tradizionale appuntamento natalizio della Banda Comunale. L’ingresso è libero.
