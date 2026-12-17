@@ -4,6 +4,7 @@ date: 2024-03-11
 author: bandarezzato
 excerpt: ""
 cognome_nome: Bosio Martina
+strumenti: [Flauto]
 header:
   teaser: /assets/images/strumenti/flauto_traverso.jpg
 ---

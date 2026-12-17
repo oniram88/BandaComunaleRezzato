@@ -33,6 +33,10 @@ La homepage e le pagine Banda, Accademia e Contatti condividono i componenti in 
 
 Le pagine di sezione usano il layout `section`: la presentazione e i collegamenti iniziali si configurano nei campi `intro` e `sections` del front matter. Il campo `intro.details` permette di mostrare un riquadro di recapiti al posto della foto. I collegamenti alle altre pagine della sezione provengono da `_data/navigation.yml`, tramite `sidebar.nav`.
 
+L’indice Insegnanti usa lo stesso layout e crea le schede in base a `collection` e `sort_by`, associando ogni nome all’immagine `header.teaser` del profilo.
+
+Nei profili `_insegnanti`, il campo `strumenti` elenca gli strumenti associati alla scheda (per esempio `strumenti: [Clarinetto]`). La pagina Accademia usa queste associazioni per i collegamenti dall’elenco degli strumenti; in assenza di una scheda, rimanda ai Contatti.
+
 ## Simulazione action GitHub in locale
 
 Flusso documentato nel repository:

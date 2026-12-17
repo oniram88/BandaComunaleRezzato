@@ -3,6 +3,7 @@ title: "Marco Regosa - Corno e Corsi di musica d'insieme"
 date: 2015-03-28T14:11:42+01:00
 author: bandarezzato
 cognome_nome: Regosa Marco
+strumenti: [Corno]
 header:
     teaser: /assets/images/strumenti/corno.jpg
 ---

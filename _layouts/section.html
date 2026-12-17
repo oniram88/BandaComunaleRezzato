@@ -3,7 +3,7 @@ layout: default
 ---
 <main id="main" class="section-main">
   <section class="site-hero" aria-labelledby="page-title">
-    <div class="site-hero__inner">
+    <div class="site-hero__inner{% unless page.intro.image or page.intro.details %} site-hero__inner--text-only{% endunless %}">
       <div class="site-hero__intro">
         <p class="site-eyebrow">{{ page.intro.eyebrow }}</p>
         <h1 id="page-title">{{ page.intro.heading }}</h1>
@@ -38,6 +38,7 @@ layout: default
     </div>
   </section>
 
+  {% if page.sections.size > 0 %}
   <nav class="section-nav" aria-label="In questa pagina">
     <div class="section-nav__inner">
       <span class="section-nav__label">In questa pagina</span>
@@ -48,6 +49,7 @@ layout: default
       </ul>
     </div>
   </nav>
+  {% endif %}
 
   {{ content }}
 </main>

@@ -80,7 +80,23 @@ instruments:
     <a class="site-text-link" href="{{ '/accademia-musicale/insegnanti' | relative_url }}">Conosci gli insegnanti <span aria-hidden="true">&rarr;</span></a>
   </div>
   <ul class="section-instruments">
-    {% for instrument in page.instruments %}<li>{{ instrument }}</li>{% endfor %}
+    {% for instrument in page.instruments %}
+      {% assign teacher = site.insegnanti | where_exp: 'entry', 'entry.strumenti contains instrument' | first %}
+      <li>
+        {% if teacher %}
+          {% assign instrument_caption = teacher.title | split: ' - ' | first %}
+          <a class="section-instruments__profile" href="{{ teacher.url | relative_url }}">
+            <span>{{ instrument }} <span aria-hidden="true">&rarr;</span></span>
+            <span class="section-instruments__teacher">{{ instrument_caption }}</span>
+          </a>
+        {% else %}
+          <div class="section-instruments__info">
+            <span>{{ instrument }}</span>
+            <a class="section-instruments__contact" href="{{ '/contatti' | relative_url }}">Chiedi informazioni</a>
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
   </ul>
 </section>
 
