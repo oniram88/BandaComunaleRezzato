@@ -43,27 +43,19 @@ instruments:
   - Violoncello
 ---
 
-<section class="site-section section-facts" aria-label="L’Accademia in breve">
-  <dl>
-    <div><dt>Dai 6 anni</dt><dd>Dalla prima elementare.</dd></div>
-    <div><dt>Iscrizioni a settembre</dt><dd>Il mese per iniziare il tuo percorso.</dd></div>
-    <div><dt>Lezioni da ottobre</dt><dd>Si comincia nella prima settimana.</dd></div>
-  </dl>
-</section>
-
 <section id="percorsi" class="site-section" aria-labelledby="courses-title">
   <div class="site-section__heading">
     <div><p class="site-eyebrow">Crescere con la musica</p><h2 id="courses-title">Un percorso, passo dopo passo.</h2></div>
   </div>
   <div class="section-cards section-cards--two">
     <article class="section-card">
-      <p class="site-eyebrow">Prima, seconda e terza elementare</p>
+      <p class="site-eyebrow">Dai 4 ai 7 anni</p>
       <h3>Scoprire giocando.</h3>
       <p>Giochi musicali e corsi propedeutici per avvicinarsi alla musica attraverso il gioco e l’ascolto.</p>
-      <p class="section-card__detail">1 ora a settimana</p>
+      <p class="section-card__detail">45 minuti a settimana</p>
     </article>
     <article class="section-card">
-      <p class="site-eyebrow">Dalla quarta elementare in poi</p>
+      <p class="site-eyebrow">Dalla terza elementare in poi</p>
       <h3>Il tuo strumento, il nostro insieme.</h3>
       <p>Una lezione individuale di strumento e un incontro di ritmica e musica d’insieme, ogni settimana.</p>
       <ul class="section-card__schedule">
